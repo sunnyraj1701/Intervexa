@@ -1410,3 +1410,33 @@ button:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+.dashboard-panel { margin-top: 34px; padding: 25px; border: 1px solid #e1e8f4; border-radius: 15px; background: white; }
+.dashboard-panel h2, .history-heading h2 { margin: 0; color: var(--ink); font-size: 17px; letter-spacing: -.4px; }
+.dashboard-panel > p { margin: 7px 0 20px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.new-interview-form { display: grid; gap: 9px; }
+.new-interview-form label { color: #34435a; font-size: 12px; font-weight: 600; }
+.new-interview-fields { display: flex; gap: 10px; }
+.new-interview-fields input { min-width: 0; height: 45px; flex: 1; padding: 0 13px; border: 1px solid #dce3ed; border-radius: 9px; color: var(--ink); font: inherit; font-size: 13px; }
+.new-interview-fields .button { min-height: 45px; border: 0; cursor: pointer; }
+.new-interview-fields button:disabled { cursor: wait; opacity: .7; }
+.form-hint { margin: 1px 0 0; color: #8490a2; font-size: 11px; }
+.interview-history { margin-top: 44px; }
+.history-heading { margin-bottom: 14px; }
+.history-heading .auth-kicker { margin: 0 0 8px; }
+.interview-list { display: grid; gap: 9px; }
+.interview-list-item { display: flex; align-items: center; gap: 13px; padding: 15px; border: 1px solid #e1e8f4; border-radius: 12px; background: white; text-decoration: none; transition: border-color 150ms ease, transform 150ms ease; }
+.interview-list-item:hover { transform: translateY(-1px); border-color: #b7c7fa; }
+.interview-list-copy { display: grid; flex: 1; gap: 4px; }
+.interview-list-copy strong { color: var(--ink); font-size: 13px; }
+.interview-list-copy > span { color: var(--muted); font-size: 11px; }
+.interview-list-arrow { color: var(--blue); font-size: 17px; }
+.empty-history { padding: 18px; border: 1px dashed #d5deec; border-radius: 12px; color: var(--muted); font-size: 12px; }
+.session-content { max-width: 800px; }
+.session-back { margin: 0 0 28px; }
+.question-list { display: grid; gap: 13px; margin-top: 30px; }
+.practice-question { padding: 22px; border: 1px solid #e1e8f4; border-radius: 14px; background: white; }
+.question-index { color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .1em; }
+.practice-question h2 { margin: 11px 0 7px; color: var(--ink); font-size: 16px; line-height: 1.5; }
+.practice-question p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+@media (max-width: 560px) { .dashboard-panel { padding: 19px; } .new-interview-fields { flex-direction: column; } }
