@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import LogoutButton from "@/app/dashboard/logout-button";
+import AnswerForm from "./answer-form";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
   const { id } = await params;
   const interview = await prisma.interviews.findFirst({
     where: { id, user_id: user.id },
-    include: { questions: { orderBy: { created_at: "asc" } } },
+    include: { questions: { orderBy: { created_at: "asc" }, include: { answers: { select: { answer: true } } } } },
   });
   if (!interview) notFound();
 
@@ -26,13 +27,14 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
         <Link className="dashboard-home-link session-back" href="/dashboard">Back to your sessions</Link>
         <p className="auth-kicker">PRACTICE SESSION</p>
         <h1>{interview.role}</h1>
-        <p>Take your time with each prompt. There�s no timer, and you can return to this session whenever you like.</p>
+        <p>Take your time with each prompt. Your answers are saved to this session so you can return to them later.</p>
         <div className="question-list">
           {interview.questions.map((item, index) => (
             <article className="practice-question" key={item.id}>
               <span className="question-index">QUESTION {String(index + 1).padStart(2, "0")}</span>
               <h2>{item.question}</h2>
               <p>Take a moment to think about a specific example from your experience.</p>
+              <AnswerForm questionId={item.id} initialAnswer={item.answers?.answer ?? ""} />
             </article>
           ))}
         </div>

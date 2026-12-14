@@ -1440,3 +1440,13 @@ button:focus-visible {
 .practice-question h2 { margin: 11px 0 7px; color: var(--ink); font-size: 16px; line-height: 1.5; }
 .practice-question p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 @media (max-width: 560px) { .dashboard-panel { padding: 19px; } .new-interview-fields { flex-direction: column; } }
+
+.answer-form { display: grid; gap: 8px; margin-top: 20px; }
+.answer-form label { color: #34435a; font-size: 11px; font-weight: 650; }
+.answer-form textarea { width: 100%; min-height: 125px; resize: vertical; padding: 12px 13px; border: 1px solid #dce3ed; border-radius: 9px; color: var(--ink); font: inherit; font-size: 12px; line-height: 1.65; }
+.answer-form textarea:focus { border-color: #7895f4; outline: none; box-shadow: 0 0 0 3px rgba(53, 95, 232, .12); }
+.answer-form-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #8490a2; font-size: 10px; }
+.answer-save { min-height: 37px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--blue); color: white; cursor: pointer; font: inherit; font-size: 11px; font-weight: 650; }
+.answer-save:hover { background: #294fd0; }
+.answer-save:disabled { cursor: not-allowed; opacity: .55; }
+.answer-status { margin: 0; color: #25835b; font-size: 11px; }
