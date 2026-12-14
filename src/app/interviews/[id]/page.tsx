@@ -13,7 +13,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
   const { id } = await params;
   const interview = await prisma.interviews.findFirst({
     where: { id, user_id: user.id },
-    include: { questions: { orderBy: { created_at: "asc" }, include: { answers: { select: { answer: true } } } } },
+    include: { questions: { orderBy: { created_at: "asc" }, include: { answers: { select: { answer: true, feedback: true } } } } },
   });
   if (!interview) notFound();
 
@@ -34,7 +34,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
               <span className="question-index">QUESTION {String(index + 1).padStart(2, "0")}</span>
               <h2>{item.question}</h2>
               <p>Take a moment to think about a specific example from your experience.</p>
-              <AnswerForm questionId={item.id} initialAnswer={item.answers?.answer ?? ""} />
+              <AnswerForm questionId={item.id} initialAnswer={item.answers?.answer ?? ""} initialFeedback={item.answers?.feedback ?? ""} />
             </article>
           ))}
         </div>

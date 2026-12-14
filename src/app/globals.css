@@ -1450,3 +1450,16 @@ button:focus-visible {
 .answer-save:hover { background: #294fd0; }
 .answer-save:disabled { cursor: not-allowed; opacity: .55; }
 .answer-status { margin: 0; color: #25835b; font-size: 11px; }
+.feedback-request-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 13px; }
+.feedback-request-row p { margin: 0; color: #8490a2; font-size: 10px; line-height: 1.5; }
+.feedback-request { min-height: 36px; flex: 0 0 auto; padding: 0 13px; border: 1px solid #d7e1fb; border-radius: 8px; background: #f3f6ff; color: var(--blue); cursor: pointer; font: inherit; font-size: 10px; font-weight: 650; }
+.feedback-request:hover { border-color: #aebff7; background: #eaf0ff; }
+.feedback-request:disabled { cursor: not-allowed; opacity: .55; }
+.feedback-card { margin-top: 18px; padding: 19px; border: 1px solid #dce6fb; border-radius: 12px; background: linear-gradient(145deg, #f8faff, #fff); }
+.feedback-heading h3 { margin: 8px 0 0; color: var(--ink); font-size: 14px; line-height: 1.55; }
+.feedback-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 16px; }
+.feedback-columns h4 { margin: 0 0 7px; color: #34435a; font-size: 11px; }
+.feedback-columns ul { display: grid; gap: 6px; margin: 0; padding-left: 17px; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.feedback-next { margin: 15px 0 0; padding-top: 13px; border-top: 1px solid #e4eaf5; color: #53647d; font-size: 11px; line-height: 1.6; }
+.feedback-next strong { color: var(--ink); }
+@media (max-width: 560px) { .feedback-request-row { align-items: flex-start; flex-direction: column; } .feedback-columns { grid-template-columns: 1fr; gap: 12px; } }

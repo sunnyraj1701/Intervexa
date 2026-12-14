@@ -29,7 +29,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
 
     await prisma.answers.upsert({
       where: { question_id: question.id },
-      update: { answer },
+      update: { answer, feedback: null },
       create: { question_id: question.id, answer },
     });
     return Response.json({ saved: true });
