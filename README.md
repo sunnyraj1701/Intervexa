@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Intervexa — AI-Powered Interview Preparation Platform
 
-## Getting Started
+Intervexa is a full-stack AI interview preparation platform built with **Next.js**, **PostgreSQL**, **Prisma ORM**, and **Google Gemini** to help students and job seekers practice realistic technical and behavioral mock interviews.
 
-First, run the development server:
+## Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **AI Mock Interview Studio** — Practice in **Focus Mode** (one prompt at a time with question stepper and live timer) or **All Questions** review mode, with optional browser voice-to-text dictation.
+- **Role-Specific Question Generation** — Configure target role, interview format (`Mixed`, `Technical`, `Behavioral`), difficulty (`Foundational`, `Intermediate`, `Senior / Hard`), question count (`3`, `5`, `8`), and custom focus topics/skills. Includes automatic fallback to a curated role-specific question bank if AI generation is unavailable.
+- **Rubric-Based Answer Evaluation** — Evaluate saved answers with Gemini for a calibrated **0–100 score**, 4-dimension rubric breakdown (*Technical depth*, *Clarity*, *Structure*, *Relevance*), specific strengths, improvement gaps, a recommended next step, and an expandable example stronger answer.
+- **Performance Analytics** — Track overall readiness, score progression trend chart, competency averages, difficulty breakdown, role readiness table, and aggregated coaching themes.
+- **Interview History** — Search, filter by status, sort by date or score, resume active sessions, review completed feedback, or delete sessions.
+- **Secure Authentication** — Salted `bcryptjs` password hashing and HTTP-only signed JWT sessions (`jose`).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Layer | Technology |
+| --- | --- |
+| Framework | Next.js 16 (App Router) + React 19 + TypeScript |
+| Styling | Tailwind CSS v4 |
+| Database | PostgreSQL |
+| ORM | Prisma 7 (`@prisma/adapter-pg`) |
+| AI / LLM | Google Gemini REST API (structured JSON schema output) |
+| Auth | `bcryptjs` + `jose` (HS256 HTTP-only cookie) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Configure environment variables in `.env` (see `.env.example`):
+   ```env
+   DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/DATABASE?schema=public"
+   SESSION_SECRET="replace-with-at-least-32-random-characters"
+   GEMINI_API_KEY="replace-with-your-gemini-api-key"
+   GEMINI_FEEDBACK_MODEL="gemini-3.8-flash"
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Validate schema, apply migrations, and generate Prisma Client:
+   ```bash
+   npx prisma validate
+   npx prisma migrate deploy
+   npx prisma generate
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. Open `http://localhost:3000`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Main Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/` — Landing page
+- `/register` & `/login` — Account creation & sign-in
+- `/dashboard` — Workspace overview, KPI cards, score progression & recent sessions
+- `/interviews/new` — Mock interview configurator (role, format, difficulty, topics)
+- `/interviews/[id]` — Interactive interview studio (Focus Mode, All Questions, Session Report)
+- `/history` — Searchable, filterable interview archive
+- `/analytics` — Full performance analytics & coaching themes

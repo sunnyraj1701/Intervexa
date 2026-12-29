@@ -1,326 +1,426 @@
 import Link from "next/link";
-
-function ArrowIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
-      <path d="M4.25 10h11.5m-5-5 5 5-5 5" />
-    </svg>
-  );
-}
-
-function SparkIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
-      <path d="m16 3 2.85 9.15L28 15l-9.15 2.85L16 27l-2.85-9.15L4 15l9.15-2.85L16 3Z" />
-      <path d="m25 21 .95 3.05L29 25l-3.05.95L25 29l-.95-3.05L21 25l3.05-.95L25 21Z" />
-    </svg>
-  );
-}
-
-function PracticeIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
-      <rect x="5" y="7" width="22" height="17" rx="5" />
-      <path d="m12 28 4-4 4 4M12 15h.01M20 15h.01M12 19h8" />
-    </svg>
-  );
-}
-
-function GrowthIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
-      <path d="M5 26V6m0 20h22M10 21l6-6 4 3 7-9" />
-      <path d="M21 9h6v6" />
-    </svg>
-  );
-}
+import { getCurrentUser } from "@/lib/auth";
+import {
+  ArrowRightIcon,
+  AwardIcon,
+  BarChartIcon,
+  BrandLogo,
+  CheckCircleIcon,
+  ClockIcon,
+  CodeIcon,
+  HistoryIcon,
+  MessageSquareIcon,
+  ShieldCheckIcon,
+  SparklesIcon,
+  TargetIcon,
+} from "@/components/icons";
+import { DimensionBars, ScoreRing } from "@/components/score-visuals";
 
 const features = [
   {
-    number: "01",
-    icon: <PracticeIcon />,
-    title: "Practice out loud",
+    icon: SparklesIcon,
+    title: "AI Mock Interviews",
     description:
-      "Get comfortable thinking on your feet with realistic, voice-led mock interviews tailored to your role.",
-    label: "Realistic mock interviews",
+      "Simulate realistic technical and behavioral interviews in a calm, distraction-free studio with timers and optional voice dictation.",
+    tag: "Focus & review modes",
   },
   {
-    number: "02",
-    icon: <SparkIcon />,
-    title: "Know what to improve",
+    icon: CodeIcon,
+    title: "Smart Question Generation",
     description:
-      "Get clear, thoughtful feedback on your answers, communication, and the details that make you stand out.",
-    label: "Feedback that moves you forward",
+      "Generate tailored questions by target role, difficulty level, interview type, and specific skills or topics you want to drill.",
+    tag: "Role & topic specific",
   },
   {
-    number: "03",
-    icon: <GrowthIcon />,
-    title: "See your progress",
+    icon: TargetIcon,
+    title: "Rubric-Based Evaluation",
     description:
-      "Turn every practice session into a plan, so you can focus on your next step instead of guessing.",
-    label: "A plan built around you",
+      "Every answer is scored from 0–100 across technical depth, clarity, structure, and relevance—never vague generic praise.",
+    tag: "4-dimension scoring",
+  },
+  {
+    icon: BarChartIcon,
+    title: "Performance Analytics",
+    description:
+      "Track score trends across sessions, compare role readiness, and spot recurring strengths and blind spots instantly.",
+    tag: "Visual progress insights",
+  },
+  {
+    icon: MessageSquareIcon,
+    title: "Personalized Feedback",
+    description:
+      "Get concrete strengths, prioritized improvements, a practical next drill, and an example stronger response to learn from.",
+    tag: "Actionable coaching",
+  },
+  {
+    icon: HistoryIcon,
+    title: "Interview History",
+    description:
+      "Every session, answer, score, and AI review is persisted securely in PostgreSQL so you can revisit and sharpen past answers.",
+    tag: "Full session archive",
   },
 ];
 
-export default function Home() {
+const roles = [
+  "Software Engineering",
+  "Frontend & React",
+  "Backend & APIs",
+  "Data Science & ML",
+  "Product Management",
+  "UX & Product Design",
+  "DevOps & Cloud",
+];
+
+const steps = [
+  {
+    number: "01",
+    title: "Configure your mock interview",
+    description:
+      "Pick your target role, choose technical, behavioral, or mixed focus, set difficulty, and add optional topics like SQL, React, or system design.",
+  },
+  {
+    number: "02",
+    title: "Practice like it’s the real room",
+    description:
+      "Step through questions one by one with a live timer, write or dictate your response, and save progress at your own pace.",
+  },
+  {
+    number: "03",
+    title: "Review scores & level up",
+    description:
+      "Receive instant AI scoring, rubric breakdowns, stronger sample answers, and aggregated analytics showing exactly what to improve next.",
+  },
+];
+
+export default async function Home() {
+  const user = await getCurrentUser().catch(() => null);
+  const primaryHref = user ? "/dashboard" : "/register";
+  const primaryLabel = user ? "Open workspace" : "Start practicing free";
+
   return (
-    <main className="landing-page">
-      <header className="site-header">
-        <nav className="navigation page-width" aria-label="Main navigation">
-          <Link className="brand" href="/" aria-label="Intervexa home">
-            <span className="brand-mark" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </span>
-            <span>intervexa</span>
-          </Link>
-
-          <div className="nav-links">
-            <a href="#features">Features</a>
-            <a href="#how-it-works">How it works</a>
+    <div className="flex min-h-screen flex-col bg-white text-slate-900">
+      {/* Header */}
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+        <div className="mx-auto flex h-[72px] max-w-6xl items-center justify-between px-5 sm:px-8">
+          <div className="flex items-center gap-10">
+            <Link href="/" aria-label="Intervexa home">
+              <BrandLogo />
+            </Link>
+            <nav className="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex" aria-label="Primary">
+              <a href="#features" className="transition hover:text-slate-900">Features</a>
+              <a href="#how-it-works" className="transition hover:text-slate-900">How it works</a>
+              <a href="#preview" className="transition hover:text-slate-900">Live preview</a>
+            </nav>
           </div>
 
-          <div className="nav-actions">
-            <Link className="login-link" href="/login">
-              Log in
-            </Link>
-            <Link className="button button-small button-dark" href="/register">
-              Get started <ArrowIcon />
-            </Link>
+          <div className="flex items-center gap-3">
+            {user ? (
+              <Link
+                href="/dashboard"
+                className="inline-flex h-10 items-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white transition hover:bg-slate-800"
+              >
+                Dashboard
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="inline-flex h-10 items-center rounded-xl px-3.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+                >
+                  Log in
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-slate-900 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800"
+                >
+                  Get started
+                  <ArrowRightIcon className="h-3.5 w-3.5" />
+                </Link>
+              </>
+            )}
           </div>
-        </nav>
+        </div>
       </header>
 
-      <section className="hero page-width">
-        <div className="hero-copy">
-          <div className="eyebrow">
-            <span className="eyebrow-icon">
-              <SparkIcon />
-            </span>
-            Your next opportunity starts here
-          </div>
-          <h1>
-            Make your next
-            <br />
-            interview <span className="headline-accent">your best.</span>
-          </h1>
-          <p className="hero-description">
-            The confidence to show what you know comes from practice. Meet your
-            personal AI interview coach and make every answer count.
-          </p>
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/register">
-              Start practicing <ArrowIcon />
-            </Link>
-            <a className="text-link" href="#how-it-works">
-              See how it works <span aria-hidden="true">↓</span>
-            </a>
-          </div>
-          <div className="hero-proof">
-            <div className="avatar-stack" aria-hidden="true">
-              <span>J</span>
-              <span>M</span>
-              <span>A</span>
-              <span className="avatar-plus">+</span>
+      <main className="flex-1">
+        {/* Hero */}
+        <section className="hero-mesh relative overflow-hidden border-b border-slate-200/70">
+          <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-8 md:py-24 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-6">
+              <div className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/90 px-3.5 py-1.5 text-xs font-semibold text-blue-700 shadow-xs">
+                <SparklesIcon className="h-3.5 w-3.5" />
+                AI-powered interview coaching
+              </div>
+
+              <h1 className="mt-6 text-4xl font-bold tracking-[-0.035em] text-slate-950 sm:text-5xl lg:text-[58px] lg:leading-[1.06]">
+                Practice smarter.{" "}
+                <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                  Walk in ready.
+                </span>
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+                Intervexa simulates realistic technical and behavioral interviews, scores every answer on a clear rubric, and turns your practice history into an actionable roadmap.
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href={primaryHref}
+                  className="inline-flex h-12 items-center gap-2 rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/25"
+                >
+                  {primaryLabel}
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+                <a
+                  href="#how-it-works"
+                  className="inline-flex h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-700 shadow-xs transition hover:border-slate-300 hover:bg-slate-50"
+                >
+                  See how it works
+                </a>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs font-medium text-slate-500">
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircleIcon className="h-4 w-4 text-emerald-600" />
+                  Role-specific AI questions
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <CheckCircleIcon className="h-4 w-4 text-emerald-600" />
+                  Instant 0–100 rubric score
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ShieldCheckIcon className="h-4 w-4 text-emerald-600" />
+                  Private practice archive
+                </span>
+              </div>
             </div>
-            <p>
-              A little practice.
-              <br />
-              <strong>A lot more confidence.</strong>
-            </p>
-          </div>
-        </div>
 
-        <div className="hero-visual" aria-label="Preview of an AI interview session">
-          <div className="visual-orbit orbit-one" />
-          <div className="visual-orbit orbit-two" />
-          <div className="session-card">
-            <div className="session-topbar">
-              <div className="session-brand">
-                <span className="session-brand-mark">i.</span>
-                <span>Practice room</span>
-              </div>
-              <span className="live-pill">
-                <span /> LIVE SESSION
-              </span>
-            </div>
-
-            <div className="session-body">
-              <div className="interviewer">
-                <div className="interviewer-avatar" aria-hidden="true">
-                  <span className="avatar-halo" />
-                  <span className="avatar-face">A</span>
-                </div>
-                <div className="interviewer-caption">
-                  <span>Your interviewer</span>
-                  <strong>Alex Morgan</strong>
-                </div>
-                <button className="more-button" type="button" aria-label="More session options">
-                  ···
-                </button>
-              </div>
-
-              <div className="question-card">
-                <span className="question-label">BEHAVIORAL · 02:14</span>
-                <p>
-                  “Tell me about a time you solved a challenging problem with
-                  your team.”
-                </p>
-              </div>
-
-              <div className="response-card">
-                <div className="response-meta">
-                  <span className="response-dot" />
-                  <span>Your response</span>
-                  <span className="response-time">00:38</span>
-                </div>
-                <div className="waveform" aria-hidden="true">
-                  {Array.from({ length: 48 }, (_, index) => (
-                    <span
-                      key={index}
-                      style={{ height: `${12 + ((index * 17 + 11) % 32)}px` }}
-                    />
-                  ))}
-                </div>
-                <div className="response-controls">
-                  <span className="pause-button" aria-hidden="true">
-                    <i />
-                    <i />
-                  </span>
-                  <div className="audio-track">
-                    <span />
+            {/* Product Studio Preview */}
+            <div id="preview" className="lg:col-span-6">
+              <div className="brand-card-hero overflow-hidden rounded-2xl border border-slate-200/90 bg-white">
+                {/* Preview chrome */}
+                <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50/90 px-4 py-3">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                    <span className="ml-2 text-xs font-medium text-slate-500">Mock Session · Backend Engineer</span>
                   </div>
-                  <span>00:38</span>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    Evaluated
+                  </span>
+                </div>
+
+                {/* Question */}
+                <div className="p-5 sm:p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <span className="rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 ring-1 ring-blue-100">
+                        Question 02 of 05
+                      </span>
+                      <span className="rounded-md bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 ring-1 ring-amber-100">
+                        Medium
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 tabular-nums">
+                      <ClockIcon className="h-3.5 w-3.5" />
+                      02:14
+                    </span>
+                  </div>
+
+                  <p className="mt-3.5 text-[15px] font-semibold leading-snug text-slate-900">
+                    “How would you design an idempotent REST API for creating payments under unreliable network retries?”
+                  </p>
+
+                  {/* Candidate snippet */}
+                  <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-[13px] leading-relaxed text-slate-600">
+                    “I’d require clients to send an <span className="font-mono text-xs text-slate-800">Idempotency-Key</span> header stored with a unique constraint in PostgreSQL, lock the request state inside a transaction, and replay the saved response on duplicate retries…”
+                  </div>
+
+                  {/* AI Evaluation Card */}
+                  <div className="dark-surface mt-4 rounded-xl p-4 text-white sm:p-5">
+                    <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                      <div className="flex items-center gap-4 sm:border-r sm:border-white/10 sm:pr-5">
+                        <ScoreRing score={86} size={74} strokeWidth={7} dark />
+                        <div>
+                          <div className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-blue-300">
+                            <AwardIcon className="h-3.5 w-3.5" />
+                            AI Score
+                          </div>
+                          <p className="mt-0.5 text-sm font-semibold text-white">Strong answer</p>
+                          <p className="text-xs text-slate-400">Concrete DB pattern</p>
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <DimensionBars
+                          compact
+                          dark
+                          dimensions={{
+                            technical: 90,
+                            clarity: 84,
+                            structure: 82,
+                            relevance: 88,
+                          }}
+                        />
+                      </div>
+                    </div>
+                    <div className="mt-4 flex items-start gap-2 border-t border-white/10 pt-3 text-xs leading-relaxed text-slate-300">
+                      <SparklesIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-300" />
+                      <span>
+                        <strong className="text-white">Next step:</strong> Mention key TTL expiration and how you handle payload mismatches for the same key.
+                      </span>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
 
-              <div className="session-footer">
-                <span className="secure-note">
-                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none">
-                    <path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2m-8 0h9v7h-9V7Z" />
-                  </svg>
-                  Just you and your coach
+        {/* Role Strip */}
+        <section className="border-b border-slate-200/80 bg-white py-5">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 sm:px-8">
+            <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              Built for interviews in
+            </span>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-slate-600">
+              {roles.map((role) => (
+                <span key={role} className="whitespace-nowrap">
+                  {role}
                 </span>
-                <span className="finish-button">Finish session <ArrowIcon /></span>
-              </div>
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="insight-card">
-            <div className="insight-icon">
-              <SparkIcon />
-            </div>
-            <div>
-              <span>Nice work!</span>
-              <strong>Strong, clear example</strong>
-            </div>
-            <span className="insight-check" aria-label="Positive feedback">✓</span>
-          </div>
-
-          <div className="session-count">
-            <span className="count-stars" aria-hidden="true">✳</span>
-            <span><strong>One question</strong> closer to ready</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="role-strip page-width" aria-label="Interview types">
-        <span className="strip-label">Practice for what’s next</span>
-        <div className="role-list">
-          <span>Software engineering</span>
-          <i />
-          <span>Product &amp; design</span>
-          <i />
-          <span>Business &amp; beyond</span>
-        </div>
-      </section>
-
-      <section className="features-section" id="features">
-        <div className="page-width">
-          <div className="section-heading">
-            <div>
-              <span className="section-kicker">A better kind of prep</span>
-              <h2>
-                Less second-guessing.
-                <br />
-                <span>More you at your best.</span>
-              </h2>
-            </div>
-            <p>
-              Great interviews aren’t about having every answer. They’re about
-              feeling ready to find yours.
+        {/* Features Grid */}
+        <section id="features" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
+              Complete interview workspace
+            </p>
+            <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-slate-950 sm:text-4xl">
+              Everything you need to turn practice into offers.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Designed for students and job seekers who want realistic reps, honest evaluation, and measurable improvement instead of generic question lists.
             </p>
           </div>
 
-          <div className="feature-grid">
-            {features.map((feature) => (
-              <article className="feature-card" key={feature.number}>
-                <div className="feature-card-top">
-                  <span className="feature-icon">{feature.icon}</span>
-                  <span className="feature-number">{feature.number}</span>
-                </div>
-                <h3>{feature.title}</h3>
-                <p>{feature.description}</p>
-                <span className="feature-label">
-                  <span /> {feature.label}
-                </span>
-              </article>
-            ))}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((feature) => {
+              const Icon = feature.icon;
+              return (
+                <article
+                  key={feature.title}
+                  className="group flex flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-md"
+                >
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-blue-100 transition group-hover:bg-blue-600 group-hover:text-white group-hover:ring-blue-600">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="mt-5 text-[17px] font-semibold tracking-tight text-slate-900">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">
+                    {feature.description}
+                  </p>
+                  <div className="mt-5 flex items-center gap-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                    {feature.tag}
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="steps-section" id="how-it-works">
-        <div className="page-width steps-inner">
-          <div className="steps-intro">
-            <span className="section-kicker">Simple by design</span>
-            <h2>Ready is a feeling you can build.</h2>
-            <p>
-              Start wherever you are. We’ll help you take it from there.
+        {/* How it works */}
+        <section id="how-it-works" className="dark-surface text-white">
+          <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-24">
+            <div className="grid items-start gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <p className="text-xs font-semibold uppercase tracking-widest text-blue-300">
+                  How it works
+                </p>
+                <h2 className="mt-3 text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl">
+                  From blank page to interview-ready in three steps.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-slate-300">
+                  Every session is saved to your personal account so you can practice continuously and watch your score climb.
+                </p>
+                <Link
+                  href={primaryHref}
+                  className="mt-8 inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-blue-50"
+                >
+                  {user ? "Go to dashboard" : "Create free account"}
+                  <ArrowRightIcon className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="space-y-4 lg:col-span-7">
+                {steps.map((step) => (
+                  <div
+                    key={step.number}
+                    className="flex gap-5 rounded-2xl border border-white/10 bg-white/[0.04] p-6 backdrop-blur-sm transition hover:border-white/20 hover:bg-white/[0.06]"
+                  >
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-500/20 font-mono text-sm font-bold text-blue-200 ring-1 ring-blue-400/30">
+                      {step.number}
+                    </span>
+                    <div>
+                      <h3 className="text-lg font-semibold text-white">{step.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                        {step.description}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Bottom CTA */}
+        <section className="mx-auto max-w-6xl px-5 py-20 sm:px-8">
+          <div className="rounded-3xl border border-slate-200 bg-slate-50 px-6 py-14 text-center sm:px-12">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] text-slate-950 sm:text-4xl">
+              Ready for your next mock interview?
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-base text-slate-600">
+              Start a tailored session in seconds, get scored AI feedback on every response, and track your real growth over time.
             </p>
-            <Link className="button button-light" href="/register">
-              Meet your coach <ArrowIcon />
-            </Link>
-          </div>
-          <div className="steps-list">
-            <div className="step">
-              <span className="step-number">01</span>
-              <div>
-                <h3>Choose your direction</h3>
-                <p>Tell us the role you’re working toward.</p>
-              </div>
-            </div>
-            <div className="step">
-              <span className="step-number">02</span>
-              <div>
-                <h3>Have a real conversation</h3>
-                <p>Practice answering questions, your way.</p>
-              </div>
-            </div>
-            <div className="step">
-              <span className="step-number">03</span>
-              <div>
-                <h3>Leave with a clear next step</h3>
-                <p>Use your feedback to keep getting better.</p>
-              </div>
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
+              <Link
+                href={primaryHref}
+                className="inline-flex h-12 items-center gap-2 rounded-xl bg-blue-600 px-7 text-sm font-semibold text-white shadow-md shadow-blue-600/20 transition hover:bg-blue-700"
+              >
+                {primaryLabel}
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
+              {!user && (
+                <Link
+                  href="/login"
+                  className="inline-flex h-12 items-center rounded-xl border border-slate-300 bg-white px-6 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                >
+                  Log in
+                </Link>
+              )}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </main>
 
-      <footer className="site-footer page-width">
-        <Link className="brand footer-brand" href="/" aria-label="Intervexa home">
-          <span className="brand-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </span>
-          <span>intervexa</span>
-        </Link>
-        <p>Show up as yourself. We’ll help you feel ready.</p>
-        <span className="copyright">© 2026 Intervexa</span>
+      {/* Footer */}
+      <footer className="border-t border-slate-200 bg-white">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-5 py-8 sm:flex-row sm:px-8">
+          <BrandLogo />
+          <p className="text-sm text-slate-500">
+            AI-powered interview preparation built with Next.js, PostgreSQL &amp; Prisma.
+          </p>
+          <p className="text-xs text-slate-400">© 2026 Intervexa</p>
+        </div>
       </footer>
-    </main>
+    </div>
   );
 }

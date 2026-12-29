@@ -13,9 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Intervexa — Your AI Interview Coach",
+  title: {
+    default: "Intervexa — AI-Powered Interview Preparation",
+    template: "%s · Intervexa",
+  },
   description:
-    "Practice realistic interviews with your personal AI coach, get thoughtful feedback, and build the confidence to take your next step.",
+    "Practice realistic technical and behavioral mock interviews with AI-generated questions, instant rubric-based scoring, personalized feedback, and progress analytics.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -24,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
+        {children}
+      </body>
     </html>
   );
 }
