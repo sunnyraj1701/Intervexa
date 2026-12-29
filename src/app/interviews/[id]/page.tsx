@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import LogoutButton from "@/app/dashboard/logout-button";
 import AnswerForm from "./answer-form";
+import SessionProgress from "./session-progress";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
     include: { questions: { orderBy: { created_at: "asc" }, include: { answers: { select: { answer: true, feedback: true } } } } },
   });
   if (!interview) notFound();
+  const answeredQuestionIds = interview.questions.filter((item) => item.answers?.answer?.trim()).map((item) => item.id);
 
   return (
     <main className="dashboard-page">
@@ -28,6 +30,7 @@ export default async function InterviewPage({ params }: { params: Promise<{ id: 
         <p className="auth-kicker">PRACTICE SESSION</p>
         <h1>{interview.role}</h1>
         <p>Take your time with each prompt. Your answers are saved to this session so you can return to them later.</p>
+        <SessionProgress total={interview.questions.length} initialAnsweredIds={answeredQuestionIds} />
         <div className="question-list">
           {interview.questions.map((item, index) => (
             <article className="practice-question" key={item.id}>

@@ -1434,6 +1434,16 @@ button:focus-visible {
 .empty-history { padding: 18px; border: 1px dashed #d5deec; border-radius: 12px; color: var(--muted); font-size: 12px; }
 .session-content { max-width: 800px; }
 .session-back { margin: 0 0 28px; }
+.session-progress { margin-top: 24px; padding: 17px 19px; border: 1px solid #e1e8f4; border-radius: 12px; background: #fff; }
+.session-progress-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.session-progress-heading p { margin: 5px 0 0; color: var(--ink); font-size: 12px; font-weight: 600; }
+.session-progress-heading > strong { color: var(--blue); font-size: 14px; }
+.session-progress-track { height: 7px; margin-top: 13px; overflow: hidden; border-radius: 999px; background: #edf1f8; }
+.session-progress-track span { display: block; height: 100%; border-radius: inherit; background: var(--blue); transition: width .2s ease; }
+.session-progress-complete { border-color: #cfe8dc; background: #fbfefc; }
+.session-progress-complete .session-progress-track span { background: #2f9b68; }
+.session-progress-complete .session-progress-heading > strong { color: #278256; }
+.session-complete-message { margin: 11px 0 0; color: #397356; font-size: 11px; line-height: 1.5; }
 .question-list { display: grid; gap: 13px; margin-top: 30px; }
 .practice-question { padding: 22px; border: 1px solid #e1e8f4; border-radius: 14px; background: white; }
 .question-index { color: var(--blue); font-size: 9px; font-weight: 700; letter-spacing: .1em; }

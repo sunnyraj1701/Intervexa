@@ -54,6 +54,7 @@ export default function AnswerForm({ questionId, initialAnswer, initialFeedback 
         return;
       }
       setSaved(true);
+      window.dispatchEvent(new CustomEvent("interview-answer-saved", { detail: { questionId, saved: true } }));
       setFeedback(null);
       setMessage("Answer saved.");
     } catch {
@@ -93,6 +94,7 @@ export default function AnswerForm({ questionId, initialAnswer, initialFeedback 
           onChange={(event) => {
             setAnswer(event.target.value);
             setSaved(false);
+            window.dispatchEvent(new CustomEvent("interview-answer-saved", { detail: { questionId, saved: false } }));
             setFeedback(null);
             setMessage("");
           }}
@@ -106,7 +108,7 @@ export default function AnswerForm({ questionId, initialAnswer, initialFeedback 
         </div>
       </form>
       <div className="feedback-request-row">
-        <p>When requested, your saved answer is sent to OpenAI to generate coaching feedback.</p>
+        <p>When requested, your saved answer is sent to Gemini to generate coaching feedback.</p>
         <button className="feedback-request" type="button" onClick={requestFeedback} disabled={!saved || saving || requestingFeedback}>
           {requestingFeedback ? "Reviewing..." : feedback ? "View feedback" : "Get AI feedback"}
         </button>
