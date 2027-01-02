@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { TrashIcon } from "@/components/icons";
+import { Trash2 } from "lucide-react";
 
 export default function DeleteSessionButton({
   interviewId,
@@ -59,7 +59,7 @@ export default function DeleteSessionButton({
             setError("");
           }}
           disabled={deleting}
-          className="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+          className="rounded-lg border border-[#E5E7EB] bg-white px-2.5 py-1.5 text-xs font-medium text-[#64748B] transition hover:bg-[#F6F8FA]"
         >
           Cancel
         </button>
@@ -76,13 +76,13 @@ export default function DeleteSessionButton({
         e.stopPropagation();
         setConfirming(true);
       }}
-      className={`inline-flex items-center gap-1.5 rounded-lg border border-transparent text-slate-400 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 ${
+      className={`inline-flex items-center gap-1.5 rounded-lg border border-transparent text-[#64748B] transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600 ${
         compact ? "p-1.5" : "px-2.5 py-1.5 text-xs font-medium"
       }`}
       aria-label="Delete interview session"
       title="Delete session"
     >
-      <TrashIcon className="h-4 w-4" />
+      <Trash2 className="h-4 w-4" />
       {!compact && <span>Delete</span>}
     </button>
   );

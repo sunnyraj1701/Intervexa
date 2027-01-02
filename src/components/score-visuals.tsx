@@ -5,10 +5,36 @@ import type { FeedbackDimensions } from "@/lib/types";
 import type { TrendPoint } from "@/lib/analytics";
 
 function getToneClasses(score: number) {
-  if (score >= 85) return { stroke: "#059669", bar: "bg-emerald-500", text: "text-emerald-700", badge: "bg-emerald-50 text-emerald-700 ring-emerald-200" };
-  if (score >= 70) return { stroke: "#2563eb", bar: "bg-blue-600", text: "text-blue-700", badge: "bg-blue-50 text-blue-700 ring-blue-200" };
-  if (score >= 55) return { stroke: "#d97706", bar: "bg-amber-500", text: "text-amber-700", badge: "bg-amber-50 text-amber-700 ring-amber-200" };
-  return { stroke: "#e11d48", bar: "bg-rose-500", text: "text-rose-700", badge: "bg-rose-50 text-rose-700 ring-rose-200" };
+  if (score >= 85) {
+    return {
+      stroke: "#00B85C",
+      bar: "bg-[#00B85C]",
+      text: "text-[#008F46]",
+      badge: "bg-[#E9F8F0] text-[#008F46] border-[#B7E7CD]",
+    };
+  }
+  if (score >= 70) {
+    return {
+      stroke: "#00B85C",
+      bar: "bg-[#00B85C]",
+      text: "text-[#008F46]",
+      badge: "bg-[#E9F8F0] text-[#008F46] border-[#B7E7CD]",
+    };
+  }
+  if (score >= 55) {
+    return {
+      stroke: "#D97706",
+      bar: "bg-amber-500",
+      text: "text-amber-700",
+      badge: "bg-amber-50 text-amber-700 border-amber-200",
+    };
+  }
+  return {
+    stroke: "#E11D48",
+    bar: "bg-rose-500",
+    text: "text-rose-700",
+    badge: "bg-rose-50 text-rose-700 border-rose-200",
+  };
 }
 
 export function ScoreRing({
@@ -39,7 +65,7 @@ export function ScoreRing({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke={dark ? "rgba(255,255,255,0.14)" : "#e2e8f0"}
+            stroke={dark ? "rgba(255,255,255,0.14)" : "#E5E7EB"}
             strokeWidth={strokeWidth}
           />
           <circle
@@ -47,30 +73,30 @@ export function ScoreRing({
             cy={size / 2}
             r={radius}
             fill="none"
-            stroke={dark && safe >= 85 ? "#34d399" : dark && safe >= 70 ? "#60a5fa" : tone.stroke}
+            stroke={tone.stroke}
             strokeWidth={strokeWidth}
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
-            className="transition-all duration-500 ease-out"
+            className="transition-all duration-700 ease-out"
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <span
-            className={`font-bold tabular-nums leading-none ${dark ? "text-white" : "text-slate-900"}`}
+            className={`font-bold tabular-nums leading-none ${dark ? "text-white" : "text-[#101820]"}`}
             style={{ fontSize: Math.max(15, Math.round(size * 0.27)) }}
           >
             {safe}
           </span>
           {size >= 64 && (
-            <span className={`mt-0.5 text-[10px] font-medium ${dark ? "text-slate-400" : "text-slate-400"}`}>
+            <span className={`mt-0.5 text-[10px] font-medium ${dark ? "text-slate-400" : "text-[#64748B]"}`}>
               /100
             </span>
           )}
         </div>
       </div>
       {label && (
-        <span className={`text-xs font-medium ${dark ? "text-slate-300" : "text-slate-600"}`}>{label}</span>
+        <span className={`text-xs font-medium ${dark ? "text-slate-300" : "text-[#64748B]"}`}>{label}</span>
       )}
     </div>
   );
@@ -101,22 +127,22 @@ export function DimensionBars({
           <div key={key}>
             <div className="mb-1.5 flex items-baseline justify-between gap-3">
               <div>
-                <span className={`${compact ? "text-xs" : "text-sm"} font-medium ${dark ? "text-slate-200" : "text-slate-800"}`}>
+                <span className={`${compact ? "text-xs" : "text-sm"} font-medium ${dark ? "text-slate-200" : "text-[#101820]"}`}>
                   {label}
                 </span>
                 {!compact && (
-                  <span className={`ml-2 text-xs ${dark ? "text-slate-400" : "text-slate-500"}`}>
+                  <span className={`ml-2 text-xs ${dark ? "text-slate-400" : "text-[#64748B]"}`}>
                     {hint}
                   </span>
                 )}
               </div>
-              <span className={`${compact ? "text-xs" : "text-sm"} font-semibold tabular-nums ${dark ? "text-white" : tone.text}`}>
+              <span className={`${compact ? "text-xs" : "text-sm"} font-semibold tabular-nums ${dark ? "text-[#00B85C]" : tone.text}`}>
                 {value}
               </span>
             </div>
-            <div className={`h-2 w-full overflow-hidden rounded-full ${dark ? "bg-white/10" : "bg-slate-100"}`}>
+            <div className={`h-2 w-full overflow-hidden rounded-full ${dark ? "bg-white/10" : "bg-[#F6F8FA] border border-[#E5E7EB]"}`}>
               <div
-                className={`h-full rounded-full transition-all duration-500 ease-out ${dark ? (value >= 85 ? "bg-emerald-400" : "bg-blue-400") : tone.bar}`}
+                className={`h-full rounded-full transition-all duration-700 ease-out ${tone.bar}`}
                 style={{ width: `${value}%` }}
               />
             </div>
@@ -132,9 +158,9 @@ export function ScoreTrendChart({ data }: { data: TrendPoint[] }) {
 
   if (data.length === 0) {
     return (
-      <div className="flex h-56 flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-6 text-center">
-        <p className="text-sm font-medium text-slate-700">No evaluated sessions yet</p>
-        <p className="mt-1 max-w-xs text-xs text-slate-500">
+      <div className="flex h-56 flex-col items-center justify-center rounded-xl border border-dashed border-[#E5E7EB] bg-[#F6F8FA] px-6 text-center">
+        <p className="text-sm font-semibold text-[#101820]">No evaluated sessions yet</p>
+        <p className="mt-1 max-w-xs text-xs text-[#64748B]">
           Complete a question and request AI feedback to unlock your score progression chart.
         </p>
       </div>
@@ -171,13 +197,6 @@ export function ScoreTrendChart({ data }: { data: TrendPoint[] }) {
         role="img"
         aria-label="Interview score trend over time"
       >
-        <defs>
-          <linearGradient id="scoreAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2563eb" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#2563eb" stopOpacity="0.0" />
-          </linearGradient>
-        </defs>
-
         {yTicks.map((tick) => {
           const y = getY(tick);
           return (
@@ -187,14 +206,14 @@ export function ScoreTrendChart({ data }: { data: TrendPoint[] }) {
                 y1={y}
                 x2={width - pad.right}
                 y2={y}
-                stroke={tick === 0 ? "#cbd5e1" : "#f1f5f9"}
+                stroke={tick === 0 ? "#D1D5DB" : "#E5E7EB"}
                 strokeWidth="1"
               />
               <text
                 x={pad.left - 10}
                 y={y + 4}
                 textAnchor="end"
-                className="fill-slate-400 text-[11px] tabular-nums"
+                className="fill-[#64748B] text-[11px] tabular-nums"
               >
                 {tick}
               </text>
@@ -202,12 +221,12 @@ export function ScoreTrendChart({ data }: { data: TrendPoint[] }) {
           );
         })}
 
-        {areaPath && <path d={areaPath} fill="url(#scoreAreaGrad)" />}
+        {areaPath && <path d={areaPath} fill="#00B85C" fillOpacity="0.08" />}
         {data.length > 1 && (
           <path
             d={linePath}
             fill="none"
-            stroke="#2563eb"
+            stroke="#00B85C"
             strokeWidth="2.5"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -230,15 +249,15 @@ export function ScoreTrendChart({ data }: { data: TrendPoint[] }) {
                 cx={x}
                 cy={y}
                 r={isHovered ? 6 : 4.5}
-                fill="#ffffff"
-                stroke="#2563eb"
+                fill="#FFFFFF"
+                stroke="#00B85C"
                 strokeWidth={isHovered ? 3 : 2.5}
               />
               <text
                 x={x}
                 y={height - 10}
                 textAnchor="middle"
-                className={`text-[11px] ${isHovered ? "fill-slate-900 font-semibold" : "fill-slate-400"}`}
+                className={`text-[11px] ${isHovered ? "fill-[#101820] font-semibold" : "fill-[#64748B]"}`}
               >
                 {point.label}
               </text>
@@ -249,14 +268,14 @@ export function ScoreTrendChart({ data }: { data: TrendPoint[] }) {
 
       {activePoint && hoveredIndex !== null && (
         <div
-          className="pointer-events-none absolute -top-2 z-10 -translate-x-1/2 rounded-lg border border-slate-200 bg-slate-900 px-3 py-2 text-xs text-white shadow-lg"
+          className="pointer-events-none absolute -top-2 z-10 -translate-x-1/2 rounded-lg border border-[#1F2937] bg-[#111827] px-3 py-2 text-xs text-white shadow-lg"
           style={{
             left: `${Math.min(84, Math.max(16, (getX(hoveredIndex) / width) * 100))}%`,
           }}
         >
           <p className="font-semibold">{activePoint.role}</p>
-          <p className="mt-0.5 text-slate-300 tabular-nums">
-            {activePoint.score}/100 · {activePoint.date}
+          <p className="mt-0.5 text-[#00B85C] tabular-nums">
+            {activePoint.score}/100 · <span className="text-slate-300">{activePoint.date}</span>
           </p>
         </div>
       )}

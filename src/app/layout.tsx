@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import MotionProvider from "@/components/motion-provider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,11 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Intervexa — AI-Powered Interview Preparation",
+    default: "Intervexa — AI-Powered Interview Preparation Platform",
     template: "%s · Intervexa",
   },
   description:
-    "Practice realistic technical and behavioral mock interviews with AI-generated questions, instant rubric-based scoring, personalized feedback, and progress analytics.",
+    "Practice interviews, get AI feedback, and ace your next technical interview with role-based mock sessions, rubric scoring, and performance tracking.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -27,8 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-slate-50 text-slate-900">
-        {children}
+      <body className="min-h-full flex flex-col bg-white text-[#101820]">
+        <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );

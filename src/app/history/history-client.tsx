@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { ArrowRight, Plus, Search } from "lucide-react";
 import type { RecentSessionSummary } from "@/lib/analytics";
 import DeleteSessionButton from "@/components/delete-session-button";
-import { ArrowRightIcon, PlusIcon, SearchIcon } from "@/components/icons";
 import { formatShortDate, getStatusLabel } from "@/lib/types";
 
 type StatusFilter = "all" | "completed" | "in_progress" | "pending";
@@ -43,29 +43,28 @@ export default function HistoryClient({ sessions }: { sessions: RecentSessionSum
 
   return (
     <div className="space-y-5">
-      {/* Toolbar */}
-      <div className="brand-card-shadow flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
+      <div className="card-surface flex flex-col gap-4 rounded-xl p-4 sm:p-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="relative flex-1 sm:max-w-sm">
-            <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#64748B]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by role…"
-              className="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-3 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+              className="h-10 w-full rounded-lg border border-[#E5E7EB] bg-[#F6F8FA] pl-10 pr-3 text-sm text-[#101820] placeholder:text-[#94A3B8] transition focus:border-[#00B85C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00B85C]/20"
             />
           </div>
 
           <div className="flex items-center gap-2">
-            <label htmlFor="history-sort" className="text-xs font-medium text-slate-500">
+            <label htmlFor="history-sort" className="text-xs font-medium text-[#64748B]">
               Sort
             </label>
             <select
               id="history-sort"
               value={sortOrder}
               onChange={(e) => setSortOrder(e.target.value as SortOrder)}
-              className="h-10 rounded-xl border border-slate-200 bg-white px-3 text-xs font-semibold text-slate-700 focus:border-blue-500 focus:outline-none"
+              className="h-10 rounded-lg border border-[#E5E7EB] bg-white px-3 text-xs font-semibold text-[#101820] focus:border-[#00B85C] focus:outline-none"
             >
               <option value="newest">Newest first</option>
               <option value="oldest">Oldest first</option>
@@ -82,16 +81,16 @@ export default function HistoryClient({ sessions }: { sessions: RecentSessionSum
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? "border-slate-900 bg-slate-900 text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-slate-900"
+                    ? "border-[#101820] bg-[#101820] text-white"
+                    : "border-[#E5E7EB] bg-white text-[#64748B] hover:border-[#00B85C] hover:text-[#101820]"
                 }`}
               >
                 {tab.label}
                 <span
-                  className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums ${
-                    active ? "bg-white/20 text-white" : "bg-slate-100 text-slate-500"
+                  className={`rounded px-1.5 py-0.5 text-[10px] tabular-nums ${
+                    active ? "bg-white/20 text-white" : "bg-[#F6F8FA] text-[#64748B]"
                   }`}
                 >
                   {tab.count}
@@ -102,7 +101,6 @@ export default function HistoryClient({ sessions }: { sessions: RecentSessionSum
         </div>
       </div>
 
-      {/* List */}
       {filtered.length > 0 ? (
         <div className="grid gap-3">
           {filtered.map((session) => {
@@ -113,30 +111,30 @@ export default function HistoryClient({ sessions }: { sessions: RecentSessionSum
                 : 0;
             const badgeStyle =
               statusMeta.tone === "emerald"
-                ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                ? "bg-[#E9F8F0] text-[#008F46] border-[#B7E7CD]"
                 : statusMeta.tone === "blue"
-                  ? "bg-blue-50 text-blue-700 ring-blue-200"
-                  : "bg-slate-100 text-slate-600 ring-slate-200";
+                  ? "bg-[#F6F8FA] text-[#101820] border-[#D1D5DB]"
+                  : "bg-[#F6F8FA] text-[#64748B] border-[#E5E7EB]";
 
             return (
               <article
                 key={session.id}
-                className="brand-card-shadow flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition hover:border-blue-200 sm:flex-row sm:items-center sm:justify-between"
+                className="card-surface card-hover flex flex-col gap-4 rounded-xl p-5 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       href={`/interviews/${session.id}`}
-                      className="text-base font-semibold text-slate-900 hover:text-blue-600"
+                      className="text-base font-semibold text-[#101820] hover:text-[#008F46]"
                     >
                       {session.role}
                     </Link>
-                    <span className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${badgeStyle}`}>
+                    <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${badgeStyle}`}>
                       {statusMeta.label}
                     </span>
                   </div>
 
-                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-500">
+                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#64748B]">
                     <span>{formatShortDate(session.createdAt)}</span>
                     <span className="tabular-nums">
                       {session.answeredQuestions} / {session.totalQuestions} answered
@@ -145,37 +143,37 @@ export default function HistoryClient({ sessions }: { sessions: RecentSessionSum
                       {session.evaluatedQuestions} evaluated
                     </span>
                     <div className="flex items-center gap-2">
-                      <div className="h-1.5 w-24 overflow-hidden rounded-full bg-slate-100">
+                      <div className="h-1.5 w-24 overflow-hidden rounded-full border border-[#E5E7EB] bg-[#F6F8FA]">
                         <div
-                          className={`h-full rounded-full ${pct === 100 ? "bg-emerald-500" : "bg-blue-600"}`}
+                          className="h-full rounded-full bg-[#00B85C]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
-                      <span className="tabular-nums font-medium">{pct}%</span>
+                      <span className="font-semibold tabular-nums text-[#101820]">{pct}%</span>
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2.5">
                   {session.score !== null ? (
-                    <div className="rounded-xl bg-slate-900 px-3 py-1.5 text-center text-white">
-                      <span className="block text-sm font-bold leading-none tabular-nums">
+                    <div className="rounded-lg bg-[#111827] px-3 py-1.5 text-center text-white">
+                      <span className="block text-sm font-bold leading-none tabular-nums text-[#00B85C]">
                         {session.score}
                       </span>
                       <span className="block text-[10px] text-slate-400">score</span>
                     </div>
                   ) : (
-                    <span className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-500">
+                    <span className="rounded-lg border border-[#E5E7EB] bg-[#F6F8FA] px-3 py-2 text-xs font-medium text-[#64748B]">
                       No score
                     </span>
                   )}
 
                   <Link
                     href={`/interviews/${session.id}`}
-                    className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-blue-50 px-3.5 text-xs font-semibold text-blue-700 transition hover:bg-blue-100"
+                    className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#B7E7CD] bg-[#E9F8F0] px-3.5 text-xs font-semibold text-[#008F46] transition hover:bg-[#00B85C] hover:border-[#00B85C] hover:text-white"
                   >
                     {session.status === "completed" ? "Review" : "Resume"}
-                    <ArrowRightIcon className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                   <DeleteSessionButton interviewId={session.id} compact />
                 </div>
@@ -184,11 +182,11 @@ export default function HistoryClient({ sessions }: { sessions: RecentSessionSum
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-200 bg-white px-6 py-14 text-center">
-          <p className="text-sm font-semibold text-slate-900">
+        <div className="rounded-xl border border-dashed border-[#E5E7EB] bg-white px-6 py-14 text-center">
+          <p className="text-sm font-semibold text-[#101820]">
             {sessions.length === 0 ? "No interview history yet" : "No sessions match your filters"}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#64748B]">
             {sessions.length === 0
               ? "Every mock interview you start will be saved here automatically."
               : "Try clearing the search query or selecting a different status filter."}
@@ -196,9 +194,9 @@ export default function HistoryClient({ sessions }: { sessions: RecentSessionSum
           {sessions.length === 0 && (
             <Link
               href="/interviews/new"
-              className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white transition hover:bg-blue-700"
+              className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[#00B85C] px-4 text-xs font-semibold text-white transition hover:bg-[#008F46]"
             >
-              <PlusIcon className="h-3.5 w-3.5" />
+              <Plus className="h-3.5 w-3.5" />
               Start your first session
             </Link>
           )}

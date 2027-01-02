@@ -2,22 +2,22 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import DeleteSessionButton from "@/components/delete-session-button";
 import {
-  AlertCircleIcon,
-  ArrowLeftIcon,
-  AwardIcon,
-  BookOpenIcon,
-  CheckCircleIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  ClockIcon,
-  MicIcon,
-  MicOffIcon,
-  RefreshIcon,
-  SparklesIcon,
-  TargetIcon,
-} from "@/components/icons";
+  AlertCircle,
+  ArrowLeft,
+  Award,
+  BookOpen,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Mic,
+  MicOff,
+  RefreshCw,
+  Sparkles,
+  Target,
+} from "lucide-react";
+import DeleteSessionButton from "@/components/delete-session-button";
 import { DimensionBars, ScoreRing } from "@/components/score-visuals";
 import {
   formatShortDate,
@@ -77,9 +77,9 @@ function formatTimer(seconds: number) {
 
 function difficultyBadge(value: string | null) {
   const d = normalizeDifficulty(value);
-  if (d === "easy") return { label: "Easy", classes: "bg-emerald-50 text-emerald-700 ring-emerald-200" };
-  if (d === "hard") return { label: "Hard", classes: "bg-rose-50 text-rose-700 ring-rose-200" };
-  return { label: "Medium", classes: "bg-amber-50 text-amber-700 ring-amber-200" };
+  if (d === "easy") return { label: "Easy", classes: "bg-[#E9F8F0] text-[#008F46] border-[#B7E7CD]" };
+  if (d === "hard") return { label: "Hard", classes: "bg-rose-50 text-rose-700 border-rose-200" };
+  return { label: "Medium", classes: "bg-amber-50 text-amber-700 border-amber-200" };
 }
 
 export default function InterviewStudio({
@@ -118,7 +118,6 @@ export default function InterviewStudio({
     return map;
   });
 
-  // Session timer
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [timerRunning, setTimerRunning] = useState(true);
 
@@ -130,7 +129,6 @@ export default function InterviewStudio({
     return () => window.clearInterval(interval);
   }, [timerRunning]);
 
-  // Voice dictation
   const [listeningQuestionId, setListeningQuestionId] = useState<string | null>(null);
   const [speechSupported] = useState(() => {
     if (typeof window === "undefined") return true;
@@ -147,6 +145,16 @@ export default function InterviewStudio({
       recognitionRef.current?.stop();
     };
   }, []);
+
+  function updateQuestion(questionId: string, patch: Partial<QuestionState>) {
+    setStates((prev) => ({
+      ...prev,
+      [questionId]: {
+        ...prev[questionId],
+        ...patch,
+      },
+    }));
+  }
 
   function toggleVoiceDictation(questionId: string) {
     if (listeningQuestionId === questionId) {
@@ -218,16 +226,6 @@ export default function InterviewStudio({
     } catch {
       updateQuestion(questionId, { error: "Could not start voice dictation right now." });
     }
-  }
-
-  function updateQuestion(questionId: string, patch: Partial<QuestionState>) {
-    setStates((prev) => ({
-      ...prev,
-      [questionId]: {
-        ...prev[questionId],
-        ...patch,
-      },
-    }));
   }
 
   async function saveAnswer(questionId: string): Promise<boolean> {
@@ -309,7 +307,6 @@ export default function InterviewStudio({
     }
   }
 
-  // Aggregated live session metrics
   const metrics = useMemo(() => {
     const total = questions.length;
     let answered = 0;
@@ -367,47 +364,42 @@ export default function InterviewStudio({
     const scoreMeta = st.feedback ? getScoreLabel(st.feedback.score) : null;
 
     return (
-      <article
-        key={q.id}
-        className="brand-card-shadow rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"
-      >
-        {/* Question Header */}
+      <article key={q.id} className="card-surface rounded-xl p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700 ring-1 ring-blue-100">
-              Question {String(index + 1).padStart(2, "0")} of {String(questions.length).padStart(2, "0")}
+            <span className="rounded-md border border-[#E5E7EB] bg-[#F6F8FA] px-2.5 py-1 font-mono text-xs font-semibold text-[#101820]">
+              Q{String(index + 1).padStart(2, "0")} / {String(questions.length).padStart(2, "0")}
             </span>
-            <span className={`rounded-md px-2.5 py-1 text-xs font-semibold ring-1 ${diff.classes}`}>
+            <span className={`rounded-md border px-2.5 py-1 text-xs font-semibold ${diff.classes}`}>
               {diff.label}
             </span>
             {st.feedback ? (
-              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-emerald-200">
-                <CheckCircleIcon className="h-3.5 w-3.5" />
+              <span className="inline-flex items-center gap-1 rounded-md border border-[#B7E7CD] bg-[#E9F8F0] px-2.5 py-1 text-xs font-semibold text-[#008F46]">
+                <CheckCircle2 className="h-3.5 w-3.5" />
                 Scored {st.feedback.score}
               </span>
             ) : st.savedAnswer.trim() && !isDirty ? (
-              <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600">
+              <span className="rounded-md border border-[#E5E7EB] bg-[#F6F8FA] px-2.5 py-1 text-xs font-medium text-[#64748B]">
                 Saved
               </span>
             ) : isDirty && st.draft.trim() ? (
-              <span className="rounded-md bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
+              <span className="rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700">
                 Unsaved changes
               </span>
             ) : null}
           </div>
         </div>
 
-        <h2 className="mt-4 text-xl font-semibold leading-snug tracking-tight text-slate-950 sm:text-[22px]">
+        <h2 className="mt-4 text-xl font-semibold leading-snug tracking-tight text-[#101820] sm:text-[22px]">
           {q.question}
         </h2>
-        <p className="mt-1.5 text-sm text-slate-500">
+        <p className="mt-1.5 text-sm text-[#64748B]">
           Share a clear, concrete response. Include tradeoffs or measurable outcomes where relevant.
         </p>
 
-        {/* Answer Composer */}
         <div className="mt-6">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <label htmlFor={`answer-${q.id}`} className="text-sm font-semibold text-slate-800">
+            <label htmlFor={`answer-${q.id}`} className="text-sm font-semibold text-[#101820]">
               Your response
             </label>
 
@@ -424,18 +416,18 @@ export default function InterviewStudio({
               }
               className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                 isListening
-                  ? "border-rose-300 bg-rose-50 text-rose-700 animate-pulse"
-                  : "border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                  ? "border-rose-300 bg-rose-50 text-rose-700"
+                  : "border-[#E5E7EB] bg-[#F6F8FA] text-[#101820] hover:border-[#00B85C] hover:bg-[#E9F8F0] hover:text-[#008F46]"
               } disabled:opacity-50`}
             >
               {isListening ? (
                 <>
-                  <MicOffIcon className="h-3.5 w-3.5" />
+                  <MicOff className="h-3.5 w-3.5" />
                   Listening… Stop
                 </>
               ) : (
                 <>
-                  <MicIcon className="h-3.5 w-3.5" />
+                  <Mic className="h-3.5 w-3.5 text-[#00B85C]" />
                   Voice input
                 </>
               )}
@@ -455,11 +447,11 @@ export default function InterviewStudio({
             rows={7}
             maxLength={10000}
             placeholder="Structure your answer clearly… (Tip: Situation → Task → Action → Result for behavioral questions, or Requirements → Design → Tradeoffs for technical ones.)"
-            className="w-full resize-y rounded-xl border border-slate-300 bg-slate-50/40 p-4 text-[15px] leading-relaxed text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+            className="w-full resize-y rounded-lg border border-[#E5E7EB] bg-[#F6F8FA]/50 p-4 text-[15px] leading-relaxed text-[#101820] placeholder:text-[#94A3B8] transition focus:border-[#00B85C] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#00B85C]/20"
           />
 
           <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-3 text-xs text-slate-500 tabular-nums">
+            <div className="flex items-center gap-3 text-xs text-[#64748B] tabular-nums">
               <span>{wordCount} words</span>
               <span>·</span>
               <span>{st.draft.length.toLocaleString()} / 10,000 chars</span>
@@ -470,7 +462,7 @@ export default function InterviewStudio({
                 type="button"
                 onClick={() => saveAnswer(q.id)}
                 disabled={st.saving || st.evaluating || !st.draft.trim() || (!isDirty && Boolean(st.savedAnswer.trim()))}
-                className="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                className="inline-flex h-10 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white px-4 text-xs font-semibold text-[#101820] transition hover:bg-[#F6F8FA] disabled:opacity-50"
               >
                 {st.saving ? "Saving…" : !isDirty && st.savedAnswer.trim() ? "Saved" : "Save draft"}
               </button>
@@ -479,7 +471,7 @@ export default function InterviewStudio({
                 type="button"
                 onClick={() => evaluateAnswer(q.id, Boolean(st.feedback && !isDirty))}
                 disabled={st.saving || st.evaluating || !st.draft.trim()}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-xs font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:opacity-55"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#00B85C] px-4 text-xs font-semibold text-white transition hover:bg-[#008F46] active:scale-[0.98] disabled:opacity-55"
               >
                 {st.evaluating ? (
                   <>
@@ -488,12 +480,12 @@ export default function InterviewStudio({
                   </>
                 ) : st.feedback && !isDirty ? (
                   <>
-                    <RefreshIcon className="h-3.5 w-3.5" />
+                    <RefreshCw className="h-3.5 w-3.5" />
                     Re-evaluate answer
                   </>
                 ) : (
                   <>
-                    <SparklesIcon className="h-3.5 w-3.5" />
+                    <Sparkles className="h-3.5 w-3.5" />
                     {isDirty ? "Save & evaluate with AI" : "Evaluate with AI"}
                   </>
                 )}
@@ -502,17 +494,17 @@ export default function InterviewStudio({
           </div>
 
           {st.message && (
-            <p role="status" className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
-              <CheckCircleIcon className="h-3.5 w-3.5" />
+            <p role="status" className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-[#008F46]">
+              <CheckCircle2 className="h-3.5 w-3.5" />
               {st.message}
             </p>
           )}
           {st.error && (
             <div
               role="alert"
-              className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700"
+              className="mt-3 flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700"
             >
-              <AlertCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{st.error}</span>
             </div>
           )}
@@ -522,16 +514,15 @@ export default function InterviewStudio({
         {st.feedback && scoreMeta && (
           <section
             aria-label="AI evaluation feedback"
-            className="mt-7 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70"
+            className="mt-7 overflow-hidden rounded-xl border border-[#E5E7EB] bg-[#F6F8FA]"
           >
-            {/* Dark Score Banner */}
-            <div className="dark-surface p-5 text-white sm:p-6">
+            <div className="bg-[#111827] p-5 text-white sm:p-6">
               <div className="flex flex-col gap-5 md:flex-row md:items-center">
                 <div className="flex items-center gap-4 md:border-r md:border-white/10 md:pr-6">
                   <ScoreRing score={st.feedback.score} size={82} strokeWidth={7} dark />
                   <div>
-                    <div className="inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-blue-300">
-                      <AwardIcon className="h-3.5 w-3.5" />
+                    <div className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-[#00B85C]">
+                      <Award className="h-3.5 w-3.5" />
                       {scoreMeta.label}
                     </div>
                     <p className="mt-1 max-w-xs text-sm leading-relaxed text-slate-200">
@@ -545,29 +536,28 @@ export default function InterviewStudio({
               </div>
             </div>
 
-            {/* Strengths & Improvements */}
-            <div className="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
-              <div className="rounded-xl border border-emerald-200/70 bg-white p-4">
-                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-emerald-800">
-                  <CheckCircleIcon className="h-4 w-4 text-emerald-600" />
+            <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+              <div className="rounded-lg border border-[#B7E7CD] bg-white p-4">
+                <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#008F46]">
+                  <CheckCircle2 className="h-4 w-4" />
                   What worked well
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#334155]">
                   {st.feedback.strengths.map((item, idx) => (
                     <li key={idx} className="flex gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#00B85C]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="rounded-xl border border-amber-200/70 bg-white p-4">
+              <div className="rounded-lg border border-amber-200 bg-white p-4">
                 <h3 className="flex items-center gap-1.5 text-sm font-semibold text-amber-800">
-                  <TargetIcon className="h-4 w-4 text-amber-600" />
+                  <Target className="h-4 w-4 text-amber-600" />
                   What to improve
                 </h3>
-                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-700">
+                <ul className="mt-3 space-y-2 text-sm leading-relaxed text-[#334155]">
                   {st.feedback.improvements.map((item, idx) => (
                     <li key={idx} className="flex gap-2">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
@@ -578,27 +568,25 @@ export default function InterviewStudio({
               </div>
             </div>
 
-            {/* Next Step */}
-            <div className="border-t border-slate-200 bg-blue-50/60 px-5 py-4 sm:px-6">
-              <p className="text-sm leading-relaxed text-slate-800">
-                <span className="font-semibold text-blue-800">Recommended next step: </span>
+            <div className="border-t border-[#E5E7EB] bg-[#E9F8F0] px-5 py-4 sm:px-6">
+              <p className="text-sm leading-relaxed text-[#101820]">
+                <span className="font-semibold text-[#008F46]">Recommended next step: </span>
                 {st.feedback.nextStep}
               </p>
             </div>
 
-            {/* Sample Improved Answer */}
             {st.feedback.sampleAnswer && (
-              <div className="border-t border-slate-200 bg-white px-5 py-4 sm:px-6">
+              <div className="border-t border-[#E5E7EB] bg-white px-5 py-4 sm:px-6">
                 <button
                   type="button"
                   onClick={() => updateQuestion(q.id, { showSample: !st.showSample })}
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 transition hover:text-blue-700"
+                  className="inline-flex items-center gap-2 text-xs font-semibold text-[#101820] transition hover:text-[#008F46]"
                 >
-                  <BookOpenIcon className="h-4 w-4 text-blue-600" />
+                  <BookOpen className="h-4 w-4 text-[#00B85C]" />
                   {st.showSample ? "Hide stronger example answer" : "Compare with a stronger example answer"}
                 </button>
                 {st.showSample && (
-                  <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+                  <div className="mt-3 rounded-lg border border-[#E5E7EB] bg-[#F6F8FA] p-4 text-sm leading-relaxed text-[#334155]">
                     {st.feedback.sampleAnswer}
                   </div>
                 )}
@@ -611,59 +599,58 @@ export default function InterviewStudio({
   }
 
   return (
-    <div className="space-y-6 animate-fade-up">
+    <div className="space-y-6">
       {/* Top Session Header */}
-      <section className="brand-card-shadow rounded-2xl border border-slate-200 bg-white p-5 sm:p-6">
+      <section className="card-surface rounded-xl p-5 sm:p-6">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 transition hover:text-slate-800"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#64748B] transition hover:text-[#101820]"
             >
-              <ArrowLeftIcon className="h-3.5 w-3.5" />
+              <ArrowLeft className="h-3.5 w-3.5" />
               Back to workspace
             </Link>
             <div className="mt-2 flex flex-wrap items-center gap-2.5">
-              <h1 className="text-2xl font-bold tracking-[-0.025em] text-slate-950 sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-[-0.025em] text-[#101820] sm:text-3xl">
                 {interview.role}
               </h1>
               <span
-                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${
+                className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                   statusMeta.tone === "emerald"
-                    ? "bg-emerald-50 text-emerald-700 ring-emerald-200"
+                    ? "bg-[#E9F8F0] text-[#008F46] border-[#B7E7CD]"
                     : statusMeta.tone === "blue"
-                      ? "bg-blue-50 text-blue-700 ring-blue-200"
-                      : "bg-slate-100 text-slate-600 ring-slate-200"
+                      ? "bg-[#F6F8FA] text-[#101820] border-[#D1D5DB]"
+                      : "bg-[#F6F8FA] text-[#64748B] border-[#E5E7EB]"
                 }`}
               >
                 {statusMeta.label}
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[#64748B]">
               Started {formatShortDate(interview.createdAt)} · {metrics.answered}/{metrics.total} answered ·{" "}
               {metrics.evaluated}/{metrics.total} AI evaluated
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            {/* Timer */}
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setTimerRunning((r) => !r)}
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-xs font-semibold text-slate-700 tabular-nums transition hover:bg-slate-100"
+              className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#E5E7EB] bg-[#F6F8FA] px-3.5 font-mono text-xs font-semibold text-[#101820] tabular-nums transition hover:border-[#00B85C]"
               title={timerRunning ? "Click to pause timer" : "Click to resume timer"}
             >
-              <ClockIcon className={`h-4 w-4 ${timerRunning ? "text-blue-600" : "text-slate-400"}`} />
+              <Clock className={`h-4 w-4 ${timerRunning ? "text-[#00B85C]" : "text-[#64748B]"}`} />
               {formatTimer(elapsedSeconds)}
-              <span className="text-[10px] font-medium text-slate-400">
-                {timerRunning ? "Pause" : "Paused"}
+              <span className="font-sans text-[10px] font-medium text-[#64748B]">
+                {timerRunning ? "Live" : "Paused"}
               </span>
             </button>
 
             {metrics.averageScore !== null && (
-              <div className="inline-flex h-10 items-center gap-2 rounded-xl bg-slate-900 px-3.5 text-xs font-bold text-white tabular-nums">
-                <AwardIcon className="h-4 w-4 text-blue-300" />
-                Avg {metrics.averageScore}/100
+              <div className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#111827] px-3.5 text-xs font-bold text-white tabular-nums">
+                <Award className="h-4 w-4 text-[#00B85C]" />
+                Avg <span className="text-[#00B85C]">{metrics.averageScore}</span>/100
               </div>
             )}
 
@@ -671,25 +658,21 @@ export default function InterviewStudio({
           </div>
         </div>
 
-        {/* Progress Bar */}
         <div className="mt-5">
-          <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-slate-600">
+          <div className="mb-1.5 flex items-center justify-between text-xs font-medium text-[#64748B]">
             <span>Session progress</span>
-            <span className="tabular-nums font-semibold text-slate-900">{metrics.progressPct}%</span>
+            <span className="font-semibold tabular-nums text-[#101820]">{metrics.progressPct}%</span>
           </div>
-          <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+          <div className="h-2 w-full overflow-hidden rounded-full border border-[#E5E7EB] bg-[#F6F8FA]">
             <div
-              className={`h-full rounded-full transition-all duration-300 ${
-                metrics.progressPct === 100 ? "bg-emerald-500" : "bg-blue-600"
-              }`}
+              className="h-full rounded-full bg-[#00B85C] transition-all duration-300"
               style={{ width: `${metrics.progressPct}%` }}
             />
           </div>
         </div>
 
-        {/* Mode Switcher */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-          <div className="inline-flex rounded-xl bg-slate-100 p-1">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E5E7EB] pt-4">
+          <div className="inline-flex rounded-lg border border-[#E5E7EB] bg-[#F6F8FA] p-1">
             {(
               [
                 { id: "focus", label: "Focus mode" },
@@ -701,10 +684,10 @@ export default function InterviewStudio({
                 key={tab.id}
                 type="button"
                 onClick={() => setViewMode(tab.id)}
-                className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+                className={`rounded-md px-3.5 py-1.5 text-xs font-semibold transition ${
                   viewMode === tab.id
-                    ? "bg-white text-slate-900 shadow-xs"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-[#101820] shadow-xs"
+                    : "text-[#64748B] hover:text-[#101820]"
                 }`}
               >
                 {tab.label}
@@ -727,12 +710,12 @@ export default function InterviewStudio({
                     aria-label={`Go to question ${idx + 1}`}
                     className={`flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold tabular-nums transition ${
                       isCurrent
-                        ? "bg-slate-900 text-white ring-2 ring-slate-900/20"
+                        ? "bg-[#111827] text-white"
                         : evaluated
-                          ? "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200 hover:bg-emerald-100"
+                          ? "border border-[#B7E7CD] bg-[#E9F8F0] text-[#008F46]"
                           : saved
-                            ? "bg-blue-50 text-blue-700 ring-1 ring-blue-200 hover:bg-blue-100"
-                            : "bg-slate-100 text-slate-500 hover:bg-slate-200"
+                            ? "border border-[#D1D5DB] bg-white text-[#101820]"
+                            : "border border-[#E5E7EB] bg-[#F6F8FA] text-[#64748B] hover:border-[#00B85C]"
                     }`}
                   >
                     {idx + 1}
@@ -744,7 +727,6 @@ export default function InterviewStudio({
         </div>
       </section>
 
-      {/* Focus Mode */}
       {viewMode === "focus" && questions[activeIndex] && (
         <div className="space-y-4">
           {renderQuestionCard(questions[activeIndex], activeIndex)}
@@ -754,9 +736,9 @@ export default function InterviewStudio({
               type="button"
               onClick={() => setActiveIndex((i) => Math.max(0, i - 1))}
               disabled={activeIndex === 0}
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 disabled:opacity-40"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-4 text-sm font-semibold text-[#101820] transition hover:bg-[#F6F8FA] disabled:opacity-40"
             >
-              <ChevronLeftIcon className="h-4 w-4" />
+              <ChevronLeft className="h-4 w-4" />
               Previous
             </button>
 
@@ -764,36 +746,34 @@ export default function InterviewStudio({
               <button
                 type="button"
                 onClick={() => setActiveIndex((i) => Math.min(questions.length - 1, i + 1))}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#101820] px-5 text-sm font-semibold text-white transition hover:bg-[#1E293B]"
               >
                 Next question
-                <ChevronRightIcon className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             ) : (
               <button
                 type="button"
                 onClick={() => setViewMode("summary")}
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#00B85C] px-5 text-sm font-semibold text-white transition hover:bg-[#008F46]"
               >
                 View session report
-                <ChevronRightIcon className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             )}
           </div>
         </div>
       )}
 
-      {/* All Questions Mode */}
       {viewMode === "all" && (
         <div className="space-y-5">
           {questions.map((q, idx) => renderQuestionCard(q, idx))}
         </div>
       )}
 
-      {/* Summary Report */}
       {viewMode === "summary" && (
         <div className="space-y-6">
-          <section className="dark-surface rounded-2xl p-6 text-white sm:p-8">
+          <section className="rounded-xl border border-[#1F2937] bg-[#111827] p-6 text-white sm:p-8">
             <div className="grid gap-6 md:grid-cols-12 md:items-center">
               <div className="flex items-center gap-5 md:col-span-6">
                 {metrics.averageScore !== null ? (
@@ -804,7 +784,7 @@ export default function InterviewStudio({
                   </div>
                 )}
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-blue-300">
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#00B85C]">
                     Session report
                   </p>
                   <h2 className="mt-1 text-2xl font-bold">
@@ -822,7 +802,7 @@ export default function InterviewStudio({
                 {metrics.dimensions ? (
                   <DimensionBars dimensions={metrics.dimensions} compact dark />
                 ) : (
-                  <p className="rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-slate-300">
+                  <p className="rounded-lg border border-white/10 bg-white/5 p-4 text-xs text-slate-300">
                     Run AI evaluation on at least one saved response to see your session competency breakdown.
                   </p>
                 )}
@@ -830,9 +810,9 @@ export default function InterviewStudio({
             </div>
           </section>
 
-          <section className="brand-card-shadow rounded-2xl border border-slate-200 bg-white p-6">
-            <h3 className="text-base font-semibold text-slate-900">Question-by-question breakdown</h3>
-            <div className="mt-4 divide-y divide-slate-100">
+          <section className="card-surface rounded-xl p-6">
+            <h3 className="text-base font-semibold text-[#101820]">Question-by-question breakdown</h3>
+            <div className="mt-4 divide-y divide-[#E5E7EB]">
               {questions.map((q, idx) => {
                 const st = states[q.id];
                 const diff = difficultyBadge(q.difficulty);
@@ -843,26 +823,26 @@ export default function InterviewStudio({
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-xs font-bold text-slate-400">
+                        <span className="font-mono text-xs font-bold text-[#64748B]">
                           Q{String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span className={`rounded px-2 py-0.5 text-[11px] font-semibold ring-1 ${diff.classes}`}>
+                        <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold ${diff.classes}`}>
                           {diff.label}
                         </span>
                       </div>
-                      <p className="mt-1 text-sm font-medium text-slate-900">{q.question}</p>
+                      <p className="mt-1 text-sm font-medium text-[#101820]">{q.question}</p>
                     </div>
                     <div className="flex items-center gap-3">
                       {st.feedback ? (
-                        <span className="rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-bold text-white tabular-nums">
+                        <span className="rounded-lg bg-[#111827] px-2.5 py-1 text-xs font-bold text-[#00B85C] tabular-nums">
                           {st.feedback.score}/100
                         </span>
                       ) : st.savedAnswer.trim() ? (
-                        <span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">
+                        <span className="rounded-lg border border-[#E5E7EB] bg-[#F6F8FA] px-2.5 py-1 text-xs font-semibold text-[#101820]">
                           Not evaluated
                         </span>
                       ) : (
-                        <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500">
+                        <span className="rounded-lg bg-[#F6F8FA] px-2.5 py-1 text-xs font-medium text-[#64748B]">
                           Unanswered
                         </span>
                       )}
@@ -872,7 +852,7 @@ export default function InterviewStudio({
                           setActiveIndex(idx);
                           setViewMode("focus");
                         }}
-                        className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                        className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-1.5 text-xs font-semibold text-[#101820] transition hover:border-[#00B85C]"
                       >
                         Open
                       </button>
@@ -886,13 +866,13 @@ export default function InterviewStudio({
           <div className="flex flex-wrap gap-3">
             <Link
               href="/analytics"
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white transition hover:bg-blue-700"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-[#00B85C] px-5 text-sm font-semibold text-white transition hover:bg-[#008F46]"
             >
               View overall analytics
             </Link>
             <Link
               href="/interviews/new"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-5 text-sm font-semibold text-[#101820] transition hover:bg-[#F6F8FA]"
             >
               Start another interview
             </Link>

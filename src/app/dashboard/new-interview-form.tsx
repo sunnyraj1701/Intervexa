@@ -3,13 +3,13 @@
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
-  AlertCircleIcon,
-  ArrowRightIcon,
-  CodeIcon,
-  LayersIcon,
-  MessageSquareIcon,
-  SparklesIcon,
-} from "@/components/icons";
+  AlertCircle,
+  ArrowRight,
+  Code2,
+  Layers,
+  MessageSquareText,
+  Sparkles,
+} from "lucide-react";
 import type { Difficulty, InterviewType } from "@/lib/types";
 
 const quickRoles = [
@@ -26,25 +26,25 @@ const interviewTypes: Array<{
   value: InterviewType;
   label: string;
   description: string;
-  icon: typeof LayersIcon;
+  icon: typeof Layers;
 }> = [
   {
     value: "mixed",
     label: "Mixed",
     description: "Balanced technical & behavioral",
-    icon: LayersIcon,
+    icon: Layers,
   },
   {
     value: "technical",
     label: "Technical",
     description: "Architecture, coding & systems",
-    icon: CodeIcon,
+    icon: Code2,
   },
   {
     value: "behavioral",
     label: "Behavioral",
     description: "STAR stories & collaboration",
-    icon: MessageSquareIcon,
+    icon: MessageSquareText,
   },
 ];
 
@@ -92,9 +92,8 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
 
   return (
     <form className="space-y-6" onSubmit={handleSubmit}>
-      {/* Role */}
       <div>
-        <label htmlFor="practice-role" className="mb-2 block text-sm font-semibold text-slate-900">
+        <label htmlFor="practice-role" className="mb-2 block text-sm font-semibold text-[#101820]">
           Target role
         </label>
         <input
@@ -106,7 +105,7 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
           minLength={2}
           maxLength={100}
           required
-          className="h-12 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+          className="h-12 w-full rounded-lg border border-[#E5E7EB] bg-white px-4 text-sm text-[#101820] placeholder:text-[#94A3B8] transition focus:border-[#00B85C] focus:outline-none focus:ring-2 focus:ring-[#00B85C]/20"
         />
         <div className="mt-2.5 flex flex-wrap gap-2">
           {(compact ? quickRoles.slice(0, 5) : quickRoles).map((preset) => (
@@ -114,10 +113,10 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
               key={preset}
               type="button"
               onClick={() => setRole(preset)}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
+              className={`rounded-md border px-3 py-1 text-xs font-semibold transition ${
                 role === preset
-                  ? "border-blue-600 bg-blue-50 text-blue-700"
-                  : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-white hover:text-slate-900"
+                  ? "border-[#00B85C] bg-[#E9F8F0] text-[#008F46]"
+                  : "border-[#E5E7EB] bg-[#F6F8FA] text-[#64748B] hover:border-[#00B85C] hover:text-[#101820]"
               }`}
             >
               {preset}
@@ -126,9 +125,8 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
         </div>
       </div>
 
-      {/* Interview Type */}
       <div>
-        <span className="mb-2 block text-sm font-semibold text-slate-900">Interview format</span>
+        <span className="mb-2 block text-sm font-semibold text-[#101820]">Interview format</span>
         <div className="grid gap-2.5 sm:grid-cols-3">
           {interviewTypes.map((option) => {
             const Icon = option.icon;
@@ -139,24 +137,24 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
                 type="button"
                 onClick={() => setType(option.value)}
                 aria-pressed={selected}
-                className={`flex items-start gap-3 rounded-xl border p-3.5 text-left transition ${
+                className={`flex items-start gap-3 rounded-lg border p-3.5 text-left transition ${
                   selected
-                    ? "border-blue-600 bg-blue-50/70 ring-1 ring-blue-600/20"
-                    : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50"
+                    ? "border-[#00B85C] bg-[#E9F8F0]/70"
+                    : "border-[#E5E7EB] bg-white hover:border-[#D1D5DB] hover:bg-[#F6F8FA]"
                 }`}
               >
                 <span
-                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
-                    selected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-500"
+                  className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md ${
+                    selected ? "bg-[#00B85C] text-white" : "bg-[#F6F8FA] text-[#64748B] border border-[#E5E7EB]"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className={`block text-sm font-semibold ${selected ? "text-blue-900" : "text-slate-900"}`}>
+                  <span className="block text-sm font-semibold text-[#101820]">
                     {option.label}
                   </span>
-                  <span className="mt-0.5 block text-xs text-slate-500">{option.description}</span>
+                  <span className="mt-0.5 block text-xs text-[#64748B]">{option.description}</span>
                 </span>
               </button>
             );
@@ -164,10 +162,9 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
         </div>
       </div>
 
-      {/* Difficulty & Count */}
       <div className="grid gap-5 sm:grid-cols-12">
         <div className="sm:col-span-8">
-          <span className="mb-2 block text-sm font-semibold text-slate-900">Difficulty level</span>
+          <span className="mb-2 block text-sm font-semibold text-[#101820]">Difficulty level</span>
           <div className="grid grid-cols-3 gap-2">
             {difficultyOptions.map((option) => {
               const selected = difficulty === option.value;
@@ -177,14 +174,16 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
                   type="button"
                   onClick={() => setDifficulty(option.value)}
                   aria-pressed={selected}
-                  className={`rounded-xl border px-3 py-2.5 text-left transition ${
+                  className={`rounded-lg border px-3 py-2.5 text-left transition ${
                     selected
-                      ? "border-blue-600 bg-blue-50/70 text-blue-900 ring-1 ring-blue-600/20"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                      ? "border-[#00B85C] bg-[#E9F8F0]/70 text-[#101820]"
+                      : "border-[#E5E7EB] bg-white text-[#64748B] hover:border-[#D1D5DB]"
                   }`}
                 >
-                  <span className="block text-xs font-semibold sm:text-sm">{option.label}</span>
-                  <span className="mt-0.5 hidden text-[11px] text-slate-500 sm:block">{option.hint}</span>
+                  <span className="block text-xs font-semibold text-[#101820] sm:text-sm">
+                    {option.label}
+                  </span>
+                  <span className="mt-0.5 hidden text-[11px] text-[#64748B] sm:block">{option.hint}</span>
                 </button>
               );
             })}
@@ -192,7 +191,7 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
         </div>
 
         <div className="sm:col-span-4">
-          <span className="mb-2 block text-sm font-semibold text-slate-900">Questions</span>
+          <span className="mb-2 block text-sm font-semibold text-[#101820]">Questions</span>
           <div className="grid grid-cols-3 gap-2">
             {countOptions.map((num) => {
               const selected = count === num;
@@ -202,14 +201,14 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
                   type="button"
                   onClick={() => setCount(num)}
                   aria-pressed={selected}
-                  className={`flex h-[58px] flex-col items-center justify-center rounded-xl border transition ${
+                  className={`flex h-[58px] flex-col items-center justify-center rounded-lg border transition ${
                     selected
-                      ? "border-blue-600 bg-blue-50/70 text-blue-700 ring-1 ring-blue-600/20"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-slate-300"
+                      ? "border-[#00B85C] bg-[#E9F8F0]/70 text-[#008F46]"
+                      : "border-[#E5E7EB] bg-white text-[#101820] hover:border-[#D1D5DB]"
                   }`}
                 >
                   <span className="text-base font-bold tabular-nums">{num}</span>
-                  <span className="text-[10px] font-medium text-slate-500">Qs</span>
+                  <span className="text-[10px] font-medium text-[#64748B]">Qs</span>
                 </button>
               );
             })}
@@ -217,11 +216,10 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
         </div>
       </div>
 
-      {/* Focus Topics */}
       <div>
-        <label htmlFor="practice-topics" className="mb-2 block text-sm font-semibold text-slate-900">
+        <label htmlFor="practice-topics" className="mb-2 block text-sm font-semibold text-[#101820]">
           Focus skills or topics{" "}
-          <span className="font-normal text-slate-400">(optional)</span>
+          <span className="font-normal text-[#64748B]">(optional)</span>
         </label>
         <input
           id="practice-topics"
@@ -230,9 +228,9 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
           onChange={(event) => setTopics(event.target.value)}
           placeholder="e.g. PostgreSQL, REST APIs, React hooks, conflict resolution"
           maxLength={240}
-          className="h-11 w-full rounded-xl border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+          className="h-11 w-full rounded-lg border border-[#E5E7EB] bg-white px-4 text-sm text-[#101820] placeholder:text-[#94A3B8] transition focus:border-[#00B85C] focus:outline-none focus:ring-2 focus:ring-[#00B85C]/20"
         />
-        <p className="mt-1.5 text-xs text-slate-500">
+        <p className="mt-1.5 text-xs text-[#64748B]">
           Separate topics with commas so AI tailors your questions directly to your target stack or JD.
         </p>
       </div>
@@ -240,22 +238,22 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
+          className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
         >
-          <AlertCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
-      <div className="flex flex-col items-start justify-between gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:items-center">
-        <p className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-          <SparklesIcon className="h-3.5 w-3.5 text-blue-600" />
-          Questions are generated with AI (with curated fallback if offline).
+      <div className="flex flex-col items-start justify-between gap-3 border-t border-[#E5E7EB] pt-5 sm:flex-row sm:items-center">
+        <p className="inline-flex items-center gap-1.5 text-xs text-[#64748B]">
+          <Sparkles className="h-3.5 w-3.5 text-[#00B85C]" />
+          Generated with Gemini AI (curated fallback if offline).
         </p>
         <button
           type="submit"
           disabled={submitting || role.trim().length < 2}
-          className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:opacity-60 sm:w-auto"
+          className="group inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#00B85C] px-6 text-sm font-semibold text-white transition hover:bg-[#008F46] active:scale-[0.98] disabled:opacity-60 sm:w-auto"
         >
           {submitting ? (
             <>
@@ -265,7 +263,7 @@ export default function NewInterviewForm({ compact = false }: { compact?: boolea
           ) : (
             <>
               Start mock interview
-              <ArrowRightIcon className="h-4 w-4" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </>
           )}
         </button>

@@ -3,14 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
-import {
-  AlertCircleIcon,
-  ArrowLeftIcon,
-  ArrowRightIcon,
-  BrandLogo,
-  CheckCircleIcon,
-  SparklesIcon,
-} from "@/components/icons";
+import { motion } from "framer-motion";
+import { AlertCircle, ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
+import { easeOutSmooth } from "@/components/motion-provider";
 
 type AuthFormProps = { mode: "register" | "login" };
 
@@ -48,47 +44,52 @@ export default function AuthForm({ mode }: AuthFormProps) {
   }
 
   return (
-    <div className="grid min-h-screen lg:grid-cols-12">
-      {/* Left branding panel on desktop */}
-      <aside className="dark-surface relative hidden flex-col justify-between p-12 text-white lg:col-span-5 lg:flex">
+    <div className="grid min-h-screen bg-[#F6F8FA] lg:grid-cols-12">
+      {/* Left branding panel */}
+      <aside className="relative hidden flex-col justify-between bg-[#111827] p-12 text-white lg:col-span-5 lg:flex">
         <Link href="/" aria-label="Intervexa home">
           <BrandLogo inverted />
         </Link>
 
         <div className="max-w-md">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-blue-200">
-            <SparklesIcon className="h-3.5 w-3.5" />
-            Your personal interview coach
-          </div>
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#00B85C]/40 bg-[#00B85C]/15 px-3 py-1 text-[11px] font-bold tracking-[0.08em] text-[#34D399]">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            INTERVEXA WORKSPACE
+          </span>
           <h2 className="mt-5 text-3xl font-bold leading-tight tracking-[-0.03em]">
-            Build real interview confidence with every practice rep.
+            Practice technical interviews like the real thing.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-300">
-            Practice tailored technical and behavioral questions, get honest 0–100 AI scoring, and track measurable progress across every role you target.
+            Configure role-specific sessions, answer with voice or text, get scored 0–100 on a structured rubric, and track real progress in PostgreSQL.
           </p>
 
           <ul className="mt-8 space-y-3 text-sm text-slate-200">
             <li className="flex items-center gap-2.5">
-              <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-400" />
-              AI-generated questions by role, topic &amp; difficulty
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00B85C]" />
+              Role- &amp; topic-tailored AI question sets
             </li>
             <li className="flex items-center gap-2.5">
-              <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-400" />
-              4-dimension rubric evaluation with sample answers
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00B85C]" />
+              4-dimension rubric evaluation &amp; sample answers
             </li>
             <li className="flex items-center gap-2.5">
-              <CheckCircleIcon className="h-4 w-4 shrink-0 text-emerald-400" />
-              Saved interview history &amp; trend analytics
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#00B85C]" />
+              Saved session history &amp; trend analytics
             </li>
           </ul>
         </div>
 
-        <p className="text-xs text-slate-400">© 2026 Intervexa · Interview AI Platform</p>
+        <p className="text-xs text-slate-400">© 2027 Intervexa · AI Interview Platform</p>
       </aside>
 
       {/* Right form panel */}
-      <main className="auth-backdrop flex flex-col items-center justify-center px-5 py-12 lg:col-span-7">
-        <div className="w-full max-w-md">
+      <main className="flex flex-col items-center justify-center px-5 py-12 lg:col-span-7">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: easeOutSmooth }}
+          className="w-full max-w-md"
+        >
           <div className="mb-8 flex justify-center lg:hidden">
             <Link href="/" aria-label="Intervexa home">
               <BrandLogo />
@@ -96,16 +97,16 @@ export default function AuthForm({ mode }: AuthFormProps) {
           </div>
 
           <section
-            className="brand-card-elevated rounded-2xl border border-slate-200/90 bg-white p-8 sm:p-9"
+            className="card-surface rounded-xl p-8 sm:p-9"
             aria-labelledby="auth-title"
           >
-            <p className="text-xs font-semibold uppercase tracking-widest text-blue-600">
-              {registering ? "Get started" : "Welcome back"}
+            <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#008F46]">
+              {registering ? "Create account" : "Welcome back"}
             </p>
-            <h1 id="auth-title" className="mt-2 text-2xl font-bold tracking-[-0.025em] text-slate-950 sm:text-3xl">
-              {registering ? "Create your account" : "Sign in to Intervexa"}
+            <h1 id="auth-title" className="mt-2 text-2xl font-bold tracking-[-0.025em] text-[#101820] sm:text-3xl">
+              {registering ? "Sign up for Intervexa" : "Log in to Intervexa"}
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm text-[#64748B]">
               {registering
                 ? "Start your first AI mock interview in less than a minute."
                 : "Pick up right where your last practice session left off."}
@@ -114,7 +115,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
             <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
               {registering && (
                 <div>
-                  <label htmlFor="auth-name" className="mb-1.5 block text-sm font-medium text-slate-700">
+                  <label htmlFor="auth-name" className="mb-1.5 block text-sm font-semibold text-[#101820]">
                     Full name
                   </label>
                   <input
@@ -126,13 +127,13 @@ export default function AuthForm({ mode }: AuthFormProps) {
                     maxLength={100}
                     required
                     placeholder="Alex Morgan"
-                    className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+                    className="h-11 w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 text-sm text-[#101820] placeholder:text-[#94A3B8] transition focus:border-[#00B85C] focus:outline-none focus:ring-2 focus:ring-[#00B85C]/20"
                   />
                 </div>
               )}
 
               <div>
-                <label htmlFor="auth-email" className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label htmlFor="auth-email" className="mb-1.5 block text-sm font-semibold text-[#101820]">
                   Email address
                 </label>
                 <input
@@ -143,12 +144,12 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   maxLength={255}
                   required
                   placeholder="you@example.com"
-                  className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+                  className="h-11 w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 text-sm text-[#101820] placeholder:text-[#94A3B8] transition focus:border-[#00B85C] focus:outline-none focus:ring-2 focus:ring-[#00B85C]/20"
                 />
               </div>
 
               <div>
-                <label htmlFor="auth-password" className="mb-1.5 block text-sm font-medium text-slate-700">
+                <label htmlFor="auth-password" className="mb-1.5 block text-sm font-semibold text-[#101820]">
                   Password
                 </label>
                 <input
@@ -159,19 +160,19 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   minLength={registering ? 8 : undefined}
                   required
                   placeholder={registering ? "At least 8 characters" : "Enter your password"}
-                  className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3.5 text-sm text-slate-900 placeholder:text-slate-400 transition focus:border-blue-500 focus:outline-none focus:ring-4 focus:ring-blue-500/10"
+                  className="h-11 w-full rounded-lg border border-[#E5E7EB] bg-white px-3.5 text-sm text-[#101820] placeholder:text-[#94A3B8] transition focus:border-[#00B85C] focus:outline-none focus:ring-2 focus:ring-[#00B85C]/20"
                 />
                 {registering && (
-                  <p className="mt-1.5 text-xs text-slate-500">Use at least 8 characters.</p>
+                  <p className="mt-1.5 text-xs text-[#64748B]">Use at least 8 characters.</p>
                 )}
               </div>
 
               {error && (
                 <div
                   role="alert"
-                  className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
+                  className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-sm text-rose-700"
                 >
-                  <AlertCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
@@ -179,32 +180,32 @@ export default function AuthForm({ mode }: AuthFormProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 text-sm font-semibold text-white shadow-sm shadow-blue-600/20 transition hover:bg-blue-700 disabled:opacity-65"
+                className="group mt-2 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#00B85C] text-sm font-semibold text-white transition hover:bg-[#008F46] active:scale-[0.98] disabled:opacity-65"
               >
-                {submitting ? "Please wait…" : registering ? "Create account" : "Sign in"}
-                {!submitting && <ArrowRightIcon className="h-4 w-4" />}
+                {submitting ? "Please wait…" : registering ? "Create Account" : "Log In"}
+                {!submitting && <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />}
               </button>
             </form>
 
-            <p className="mt-6 text-center text-sm text-slate-600">
+            <p className="mt-6 text-center text-sm text-[#64748B]">
               {registering ? "Already have an account? " : "New to Intervexa? "}
               <Link
                 href={registering ? "/login" : "/register"}
-                className="font-semibold text-blue-600 transition hover:text-blue-700"
+                className="font-semibold text-[#008F46] transition hover:text-[#00B85C]"
               >
-                {registering ? "Log in" : "Create an account"}
+                {registering ? "Log in" : "Sign up"}
               </Link>
             </p>
           </section>
 
           <Link
             href="/"
-            className="mx-auto mt-6 flex w-fit items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-slate-800"
+            className="mx-auto mt-6 flex w-fit items-center gap-1.5 text-xs font-medium text-[#64748B] transition hover:text-[#101820]"
           >
-            <ArrowLeftIcon className="h-3.5 w-3.5" />
+            <ArrowLeft className="h-3.5 w-3.5" />
             Back to home
           </Link>
-        </div>
+        </motion.div>
       </main>
     </div>
   );
